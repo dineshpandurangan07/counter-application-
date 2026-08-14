@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nova Counter</title>
+
+    <style>
+
+        /* =========================================
+           GLOBAL RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                "Inter",
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            min-height: 100vh;
+
+            overflow-x: hidden;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(124, 58, 237, 0.45),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(37, 99, 235, 0.40),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #020617,
+                    #0f172a,
+                    #111827
+                );
+        }
+
+
+        /* =========================================
+           BACKGROUND DECORATION
+        ========================================= */
+
+        .background {
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+
+            border-radius: 50%;
+
+            filter: blur(2px);
+
+            opacity: 0.5;
+
+            animation:
+                floating 8s ease-in-out infinite;
+        }
+
+        .orb-one {
+            width: 220px;
+            height: 220px;
+
+            background: #7c3aed;
+
+            top: -70px;
+            left: -60px;
+        }
+
+        .orb-two {
+            width: 180px;
+            height: 180px;
+
+            background: #2563eb;
+
+            right: -50px;
+            top: 30%;
+        }
+
+        .orb-three {
+            width: 150px;
+            height: 150px;
+
+            background: #db2777;
+
+            bottom: -50px;
+            left: 20%;
+
+            animation-delay: 2s;
+        }
+
+        @keyframes floating {
+
+            0% {
+                transform: translate(
+                    0,
+                    0
+                );
+            }
+
+            50% {
+                transform: translate(
+                    30px,
+                    -30px
+                );
+            }
+
+            100% {
+                transform: translate(
+                    0,
+                    0
+                );
+            }
+        }
+
+
+        /* =========================================
+           MAIN CONTAINER
+        ========================================= */
+
+        .page {
+
+            position: relative;
+
+            z-index: 1;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+        }
+
+
+        /* =========================================
+           MAIN CARD
+        ========================================= */
+
+        .counter-card {
+
+            width: 100%;
+
+            max-width: 520px;
+
+            padding: 42px;
+
+            border-radius: 32px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.15
+                );
+
+            backdrop-filter: blur(25px);
+
+            -webkit-backdrop-filter: blur(25px);
+
+            box-shadow:
+                0 30px 80px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.45
+                );
+
+            animation:
+                cardAppear 0.8s ease;
+        }
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(40px)
+                    scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+        .logo {
+
+            width: 72px;
+
+            height: 72px;
+
+            margin: auto;
+
+            margin-bottom: 18px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            border-radius: 22px;
+
+            font-size: 32px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b5cf6,
+                    #2563eb
+                );
+
+            box-shadow:
+                0 15px 35px
+                rgba(
+                    99,
+                    102,
+                    241,
+                    0.35
+                );
+
+            transform: rotate(-5deg);
+
+            transition: 0.3s;
+        }
+
+        .logo:hover {
+
+            transform:
+                rotate(0deg)
+                scale(1.05);
+        }
+
+        .header h1 {
+
+            font-size: 34px;
+
+            letter-spacing: -1px;
+
+            margin-bottom: 8px;
+        }
+
+        .header p {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           COUNTER DISPLAY
+        ========================================= */
+
+        .display-wrapper {
+
+            position: relative;
+
+            width: 260px;
+
+            height: 260px;
+
+            margin: 30px auto 35px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+
+        /* Outer ring */
+
+        .ring {
+
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: 50%;
+
+            border:
+                2px solid
+                rgba(
+                    139,
+                    92,
+                    246,
+                    0.25
+                );
+
+            animation:
+                rotateRing 12s
+                linear infinite;
+        }
+
+        .ring::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 12px;
+
+            height: 12px;
+
+            border-radius: 50%;
+
+            background: #a78bfa;
+
+            box-shadow:
+                0 0 20px #a78bfa;
+
+            top: 20px;
+
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+        }
+
+        @keyframes rotateRing {
+
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* Counter circle */
+
+        .counter-display {
+
+            width: 205px;
+
+            height: 205px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(
+                        255,
+                        255,
+                        255,
+                        0.12
+                    ),
+                    rgba(
+                        255,
+                        255,
+                        255,
+                        0.03
+                    )
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.15
+                );
+
+            box-shadow:
+                inset 0 0 40px
+                rgba(
+                    139,
+                    92,
+                    246,
+                    0.08
+                ),
+
+                0 20px 45px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.25
+                );
+
+            z-index: 2;
+        }
+
+        #count {
+
+            font-size: 76px;
+
+            font-weight: 800;
+
+            letter-spacing: -4px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffffff,
+                    #c4b5fd
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color:
+                transparent;
+
+            transition:
+                transform 0.2s ease;
+        }
+
+        .count-animation {
+
+            animation:
+                numberPop 0.25s ease;
+        }
+
+        @keyframes numberPop {
+
+            0% {
+                transform: scale(0.8);
+            }
+
+            60% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+
+        /* =========================================
+           STATUS
+        ========================================= */
+
+        .status {
+
+            text-align: center;
+
+            margin-bottom: 28px;
+        }
+
+        .status-badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                8px
+                14px;
+
+            border-radius: 50px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.1
+                );
+        }
+
+        .dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            box-shadow:
+                0 0 12px #22c55e;
+        }
+
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .controls {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                1.2fr
+                1fr;
+
+            gap: 12px;
+
+            margin-bottom: 28px;
+        }
+
+        button {
+
+            border: none;
+
+            outline: none;
+
+            cursor: pointer;
+
+            font-family: inherit;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                opacity 0.2s ease;
+        }
+
+        .control-btn {
+
+            height: 58px;
+
+            border-radius: 16px;
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: 700;
+        }
+
+        .minus {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #dc2626
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(
+                    239,
+                    68,
+                    68,
+                    0.25
+                );
+        }
+
+        .plus {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #22c55e,
+                    #16a34a
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(
+                    34,
+                    197,
+                    94,
+                    0.25
+                );
+        }
+
+        .reset {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b5cf6,
+                    #6366f1
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(
+                    99,
+                    102,
+                    241,
+                    0.25
+                );
+
+            font-size: 14px;
+        }
+
+        button:hover {
+
+            transform:
+                translateY(-3px);
+        }
+
+        button:active {
+
+            transform:
+                scale(0.96);
+        }
+
+
+        /* =========================================
+           STEP SECTION
+        ========================================= */
+
+        .settings {
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.05
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+        }
+
+        .settings-title {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 14px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+        }
+
+        .step-value {
+
+            color: #a78bfa;
+
+            font-weight: 700;
+        }
+
+        .step-buttons {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 8px;
+        }
+
+        .step-btn {
+
+            padding: 10px;
+
+            border-radius: 10px;
+
+            color: #cbd5e1;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.06
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            font-size: 12px;
+        }
+
+        .step-btn:hover {
+
+            background:
+                rgba(
+                    139,
+                    92,
+                    246,
+                    0.2
+                );
+        }
+
+        .step-btn.active {
+
+            color: white;
+
+            background:
+                rgba(
+                    139,
+                    92,
+                    246,
+                    0.4
+                );
+
+            border-color:
+                rgba(
+                    167,
+                    139,
+                    250,
+                    0.6
+                );
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .footer {
+
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .footer span {
+
+            color: #a78bfa;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .page {
+                padding: 15px;
+            }
+
+            .counter-card {
+
+                padding: 28px 20px;
+
+                border-radius: 25px;
+            }
+
+            .header h1 {
+
+                font-size: 28px;
+            }
+
+            .display-wrapper {
+
+                width: 220px;
+
+                height: 220px;
+            }
+
+            .counter-display {
+
+                width: 175px;
+
+                height: 175px;
+            }
+
+            #count {
+
+                font-size: 62px;
+            }
+
+            .controls {
+
+                grid-template-columns:
+                    1fr
+                    1fr
+                    1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background">
+
+        <div class="orb orb-one"></div>
+
+        <div class="orb orb-two"></div>
+
+        <div class="orb orb-three"></div>
+
+    </div>
+
+
+    <!-- =========================================
+         MAIN PAGE
+    ========================================== -->
+
+    <main class="page">
+
+
+        <!-- =====================================
+             COUNTER CARD
+        ====================================== -->
+
+        <section class="counter-card">
+
+
+            <!-- HEADER -->
+
+            <header class="header">
+
+                <div class="logo">
+                    ✦
+                </div>
+
+                <h1>
+                    Nova Counter
+                </h1>
+
+                <p>
+                    A beautiful interactive counter
+                </p>
+
+            </header>
+
+
+            <!-- =================================
+                 COUNTER DISPLAY
+            ================================== -->
+
+            <div class="display-wrapper">
+
+                <div class="ring"></div>
+
+                <div class="counter-display">
+
+                    <span id="count">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="status">
+
+                <div class="status-badge">
+
+                    <span class="dot"></span>
+
+                    <span id="statusText">
+                        Counter is ready
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 MAIN CONTROLS
+            ================================== -->
+
+            <div class="controls">
+
+                <button
+                    class="control-btn minus"
+                    id="minusBtn"
+                    aria-label="Decrease counter">
+
+                    −
+
+                </button>
+
+
+                <button
+                    class="control-btn reset"
+                    id="resetBtn">
+
+                    RESET
+
+                </button>
+
+
+                <button
+                    class="control-btn plus"
+                    id="plusBtn"
+                    aria-label="Increase counter">
+
+                    +
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 STEP SETTINGS
+            ================================== -->
+
+            <div class="settings">
+
+                <div class="settings-title">
+
+                    <span>
+                        Counter Step
+                    </span>
+
+                    <span
+                        class="step-value"
+                        id="stepValue">
+
+                        +1
+
+                    </span>
+
+                </div>
+
+
+                <div class="step-buttons">
+
+                    <button
+                        class="step-btn active"
+                        data-step="1">
+
+                        +1
+
+                    </button>
+
+                    <button
+                        class="step-btn"
+                        data-step="2">
+
+                        +2
+
+                    </button>
+
+                    <button
+                        class="step-btn"
+                        data-step="5">
+
+                        +5
+
+                    </button>
+
+                    <button
+                        class="step-btn"
+                        data-step="10">
+
+                        +10
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <footer class="footer">
+
+                Built with
+                <span>
+                    HTML
+                </span>
+                &
+                <span>
+                    CSS
+                </span>
+                &
+                <span>
+                    JavaScript
+                </span>
+
+            </footer>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* ========================================
+           VARIABLES
+        ======================================== */
+
+        let count = 0;
+
+        let step = 1;
+
+
+        /* ========================================
+           ELEMENTS
+        ======================================== */
+
+        const countElement =
+            document.getElementById("count");
+
+        const plusButton =
+            document.getElementById("plusBtn");
+
+        const minusButton =
+            document.getElementById("minusBtn");
+
+        const resetButton =
+            document.getElementById("resetBtn");
+
+        const statusText =
+            document.getElementById("statusText");
+
+        const stepValue =
+            document.getElementById("stepValue");
+
+        const stepButtons =
+            document.querySelectorAll(
+                ".step-btn"
+            );
+
+
+        /* ========================================
+           UPDATE COUNTER
+        ======================================== */
+
+        function updateCounter() {
+
+            countElement.textContent = count;
+
+
+            /* Number animation */
+
+            countElement.classList.remove(
+                "count-animation"
+            );
+
+            void countElement.offsetWidth;
+
+            countElement.classList.add(
+                "count-animation"
+            );
+
+
+            /* Update status */
+
+            if (count === 0) {
+
+                statusText.textContent =
+                    "Counter is ready";
+
+            }
+
+            else if (count > 0) {
+
+                statusText.textContent =
+                    "Counter is increasing";
+
+            }
+
+            else {
+
+                statusText.textContent =
+                    "Counter is decreasing";
+            }
+
+        }
+
+
+        /* ========================================
+           INCREMENT
+        ======================================== */
+
+        plusButton.addEventListener(
+            "click",
+            function () {
+
+                count += step;
+
+                updateCounter();
+
+            }
+        );
+
+
+        /* ========================================
+           DECREMENT
+        ======================================== */
+
+        minusButton.addEventListener(
+            "click",
+            function () {
+
+                count -= step;
+
+                updateCounter();
+
+            }
+        );
+
+
+        /* ========================================
+           RESET
+        ======================================== */
+
+        resetButton.addEventListener(
+            "click",
+            function () {
+
+                count = 0;
+
+                updateCounter();
+
+            }
+        );
+
+
+        /* ========================================
+           STEP BUTTONS
+        ======================================== */
+
+        stepButtons.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        step =
+                            Number(
+                                button.dataset.step
+                            );
+
+
+                        /* Update label */
+
+                        stepValue.textContent =
+                            "+" + step;
+
+
+                        /* Remove active */
+
+                        stepButtons.forEach(
+                            function (btn) {
+
+                                btn.classList.remove(
+                                    "active"
+                                );
+
+                            }
+                        );
+
+
+                        /* Add active */
+
+                        button.classList.add(
+                            "active"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* ========================================
+           INITIAL UPDATE
+        ======================================== */
+
+        updateCounter();
+
+    </script>
+
+</body>
+
+</html>
